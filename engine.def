@@ -9,7 +9,7 @@ ENGINE(bool, register_button_callback, (button_event_t event, button_t button, b
  * \param button The button you want to set the hold callback threshold of.
  * \param time_ms Hold time in milliseconds.
  */
-ENGINE(bool, set_button_hold_callback_threshold, (button_t button, uint time_ms))
+ENGINE(bool, set_button_hold_callback_threshold, (button_t button, uint32_t time_ms))
 /* =========================================================== */
 
 
@@ -21,3 +21,5 @@ ENGINE(uint32_t, get_time_milliseconds, (void))
 /* Random 32-bit number, 0 to the given maximum. */
 ENGINE(uint32_t, get_random_number_32, (uint32_t maximum))
 /* =========================================================== */
+
+ENGINE(void, engine_log, (const char* format, ...))

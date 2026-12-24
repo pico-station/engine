@@ -1,6 +1,8 @@
 #ifndef SHARED_TYPES_H
 #define SHARED_TYPES_H
 
+typedef void (*button_function_t)(void);
+
 /* The joystick always works in 4-way mode: diagonals are ignored and the last input
 will be returned. */
 typedef enum {
