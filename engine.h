@@ -3,15 +3,11 @@
  *
  * Rules for games:
  *   - never touch hardware; only use these functions
- *   - draw only inside a scene's draw function
- *   - read input and change the game inside a scene's update function
- *
- * One tick = ENGINE_TICK_MILLISECONDS. The engine calls the top scene's update
- * once per tick, then draws, then sends the picture to the display.
  * ============================================================================= */
 #ifndef ENGINE_H
 #define ENGINE_H
 
+#include <pico/types.h>
 #include "engine_types.h"
 
 #define ENGINE_TICK_MILLISECONDS    33              /* fixed: about 30 updates per second */
@@ -41,5 +37,7 @@ typedef struct {
 #undef ENGINE
 
 const api_t* get_engine();
+
+bool init_engine();
 
 #endif
