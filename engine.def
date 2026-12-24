@@ -1,5 +1,5 @@
 #include "engine_types.h"
-
+#include <stdbool.h>
 
 /* ========================== input ========================== */
 ENGINE(bool, register_button_callback, (button_event_t event, button_t button, button_function_t function))
