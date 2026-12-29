@@ -2,14 +2,80 @@
 #include <stdbool.h>
 
 /* ========================== input ========================== */
+/**
+ * \brief Sets the callback for one event of a button. NULL removes it.
+ * \param event BUTTON_RELEASED, BUTTON_PRESSED or BUTTON_HELD. Panics if invalid.
+ * \param button BUTTON_A, BUTTON_B, BUTTON_X or BUTTON_Y.
+ * \param func Function to call, or NULL to remove the previously registered function.
+ */
 ENGINE(bool, register_button_callback, (button_event_t event, button_t button, button_function_t function))
 
 /**
- * \brief Sets how long a button must be held before BUTTON_HOLD_DOWN fires (default 1000 ms).
- * \param button The button you want to set the hold callback threshold of.
+ * \brief Sets how long a direction must be held before the registered callback function fires (default 1000 ms).
+ * \param button The direction you want to set the hold callback threshold of.
  * \param time_ms Hold time in milliseconds.
  */
 ENGINE(bool, set_button_hold_callback_threshold, (button_t button, uint32_t time_ms))
+
+/**
+ * \brief Sets the callback for one event of a joystick direction. NULL removes it.
+ * \param event JOYSTICK_RELEASED, JOYSTICK_PRESSED or JOYSTICK_HELD. Panics if invalid.
+ * \param direction JOYSTICK_CENTER, JOYSTICK_UP, JOYSTICK_DOWN, JOYSTICK_RIGHT or JOYSTICK_LEFT.
+ * \param func Function to call, or NULL to remove the previously registered function.
+ */
+ENGINE(bool, register_joystick_callback, (joystick_direction_event_t event, joystick_direction_t direction, joystick_function_t function))
+
+/**
+ * \brief Sets how long a button must be held before the registered callback function fires (default 1000 ms).
+ * \param button The button you want to set the hold callback threshold of.
+ * \param time_ms Hold time in milliseconds.
+ */
+ENGINE(bool, set_joystick_hold_callback_threshold, (joystick_direction_t direction, uint32_t time_ms))
+/* =========================================================== */
+
+
+
+/* ======================= networking ======================== */
+/* The consoles talk over UDP to a server (a separate Pico W) that runs the game's
+   server code, or by default just relays every packet to the other players.
+   See server/server.md. */
+
+/**
+ * \brief Checks whether a server answers at this address (waits up to about 1 second).
+ * \param ipv4_address The server's IP address as text, e.g. "192.168.4.1".
+ * \return false if Wi-Fi is not connected, the address is invalid or no server answered.
+ */
+ENGINE(bool, can_connect_to_server, (const char* ipv4_address))
+
+/**
+ * \brief Connects to the server at this address. After this, send_packet() goes there.
+ * \param ipv4_address The server's IP address as text, e.g. "192.168.4.1".
+ * \return false if the server did not answer.
+ */
+ENGINE(bool, connect_to_server, (const char* ipv4_address))
+
+/**
+ * \brief Asks the connected server whether it runs this game and version, and joins it if so.
+ * \param game_id The game's id, at most NET_GAME_ID_LENGTH characters.
+ * \param game_version The game's version, at most NET_GAME_VERSION_LENGTH characters.
+ * \return false if not connected, the server runs another game or version, or the game is full.
+ */
+ENGINE(bool, check_game_server, (const char* game_id, const char* game_version))
+
+/**
+ * \brief Sends a packet to the server. Delivery is not guaranteed (UDP): send important
+ *        events, like game over, a few times.
+ * \param packet The packet to send. Its player field is ignored; the server fills it in.
+ * \return false if not connected or the send failed.
+ */
+ENGINE(bool, send_packet, (const net_packet_t* packet))
+
+/**
+ * \brief Sets the function called for every packet received from the server. It is called
+ *        from engine_loop(), so it runs on the main loop. Switch on packet->type.
+ * \param function The callback, or NULL to stop receiving.
+ */
+ENGINE(void, register_packet_callback, (packet_function_t function))
 /* =========================================================== */
 
 

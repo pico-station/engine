@@ -37,9 +37,10 @@ typedef struct {
 
 #undef ENGINE
 
-// Temporary until we have a functioning engine that manages the game
-const api_t* get_engine();
-
+/* used to initialize all necessary hardware and data the engine needs */
 bool init_engine();
+
+/* continuesly runs to keep the engine and game up-to-date and make the networking work properly */
+void engine_loop();
 
 #endif
