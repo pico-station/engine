@@ -37,6 +37,8 @@ typedef struct {
 
 #undef ENGINE
 
+const api_t* get_engine();
+
 /* used to initialize all necessary hardware and data the engine needs */
 bool init_engine();
 
