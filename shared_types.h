@@ -15,12 +15,16 @@ typedef enum {
     JOYSTICK_LEFT
 } joystick_direction_t;
 
-/* The 4 buttons that the console has, each with their own pin assigned to them. */
+/* The 4 buttons + 4 joystick directions that the console has, each with their own pin assigned to them. */
 typedef enum {
-    BUTTON_A  = 10, // GREEN
-    BUTTON_B    = 11, // RED
-    BUTTON_X   = 12, // BLUE
-    BUTTON_Y = 13 // YELLOW
+    BUTTON_A        = 10, // GREEN
+    BUTTON_B        = 11, // RED
+    BUTTON_X        = 12, // BLUE
+    BUTTON_Y        = 13, // YELLOW
+    BUTTON_DOWN     = 18, // Joystick Down
+    BUTTON_RIGHT    = 19, // Joystick Right
+    BUTTON_LEFT     = 20, // Joystick Left
+    BUTTON_UP       = 21  // Joystick Up
 } button_t;
 
 /* A network packet, always NET_PACKET_SIZE bytes. Shared by the consoles and the server.
