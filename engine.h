@@ -26,6 +26,8 @@ typedef struct {
 
 typedef struct {
     uint32_t signature;
+	char* name;
+	uint8_t fps;
     void (*init)(const api_t *api);
     void (*update)();
 } game_header_t;
