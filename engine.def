@@ -35,10 +35,48 @@ ENGINE(bool, set_joystick_hold_callback_threshold, (joystick_direction_t directi
 
 
 
+/* ======================== graphics ========================= */
+/**
+ * \brief Gets the current display width.
+ */
+ENGINE(uint16_t, get_display_width, (void))
+
+/**
+ * \brief Gets the current display height.
+ */
+ENGINE(uint16_t, get_display_height, (void))
+
+/**
+ * \brief Converts RGB color to data the display can use.
+ * \param red Red RGB value from 0-255.
+ * \param green Green RGB value from 0-255.
+ * \param blue Blue RGB value from 0-255.
+ */
+ENGINE(uint16_t, rgb_to_display_color, (uint8_t red, uint8_t green, uint8_t blue))
+
+/**
+ * \brief Set the color of the entire screen.
+ * \param color The color value of the RGB color you want to fill the display with. RGB can be converted to this value using the rgb_to_display_color() method.
+ */
+ENGINE(void, set_screen_color, (uint16_t color))
+
+/**
+ * \brief Set the color of specified rectangle on the screen.
+ * \param x_start The top left X coördinate of the rectangle.
+ * \param y_start The top left Y coördinate of the rectangle.
+ * \param y_start The bottom right X coördinate of the rectangle.
+ * \param y_end The bottom right Y coördinate of the rectangle.
+ * \param color The color value of the RGB color you want to fill the rectangle with. RGB can be converted to this value using the rgb_to_display_color() method.
+ */
+ENGINE(void, set_rect_color, (uint16_t x_start, uint16_t y_start, uint16_t x_end, uint16_t y_end, uint16_t color))
+/* =========================================================== */
+
+
+
 /* ======================= networking ======================== */
 /* The consoles talk over UDP to a server (a separate Pico W) that runs the game's
    server code, or by default just relays every packet to the other players.
-   See server/server.md. */
+   See https://github.com/pico-station/server-engine for more info */
 
 /**
  * \brief Checks whether a server answers at this address (waits up to about 1 second).
